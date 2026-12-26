@@ -2015,7 +2015,7 @@
             By <strong style="color: var(--amber);">Sponsored Contributor</strong> · Published on <strong>spyboy.blog</strong> · Editorial &amp; Sponsored Feature
           </p>
           <div style="background: rgba(0,0,0,0.4); border-left: 3px solid var(--amber); padding: 10px 14px; border-radius: 6px; font-size: 0.82rem; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 10px;">
-            "...When setting up modern vulnerability scanners, engineering teams utilize <a href="#" style="color: var(--cyan); text-decoration: underline; font-weight: 700;">[Your Brand / Product Spotlight]</a> to streamline reconnaissance across multi-cloud environments..."
+            "...When setting up modern vulnerability scanners, engineering teams utilize <span style="color: var(--cyan); text-decoration: underline; font-weight: 700;">[Your Brand / Product Spotlight]</span> to streamline reconnaissance across multi-cloud environments..."
           </div>
           <span style="font-size: 0.76rem; color: rgba(255,255,255,0.5);">
             ✓ Contextual placement in relevant technical guides with appropriate editorial disclosure.
@@ -2432,6 +2432,7 @@
       <div class="contact-email">
         <span>contact@spyboy.in</span>
         <a class="btn-secondary" href="mailto:contact@spyboy.in?subject=Media%20Kit%20%26%20Rate%20Card%20Inquiry%20%E2%80%94%20spyboy.blog">Email us</a>
+        <button class="btn-secondary js-open-contact" type="button" data-service="Guest Contribution">Open Brief Form</button>
       </div>
       <p style="margin-top: 1.5rem; font-family: var(--mono); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.05em;">Think Like an Attacker. Secure Like a Pro. Where Curiosity Meets Cybersecurity.</p>
     </section>
@@ -2495,6 +2496,9 @@
         <a class="btn-primary" id="modalMailClientBtn" href="mailto:contact@spyboy.in?subject=Media%20Kit%20%26%20Rate%20Card%20Inquiry%20%E2%80%94%20spyboy.blog" style="width: 100%; justify-content: center; font-weight: 700;">
           <i class="fas fa-envelope"></i> Send Email with Brief Template
         </a>
+        <a class="btn-secondary" id="modalGmailBtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=contact%40spyboy.in&su=Media%20Kit%20%26%20Rate%20Card%20Inquiry%20%E2%80%94%20spyboy.blog" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: center;">
+          <i class="fab fa-google"></i> Open in Gmail Web
+        </a>
         <button class="btn-secondary" type="button" id="modalCopyBtn" style="width: 100%; justify-content: center;">
           <i class="fas fa-copy"></i> Copy Email Address (contact@spyboy.in)
         </button>
@@ -2512,6 +2516,7 @@
       const copyBtn = document.getElementById('modalCopyBtn');
       const statusEl = document.getElementById('modalCopyStatus');
       const mailClientBtn = document.getElementById('modalMailClientBtn');
+      const gmailBtn = document.getElementById('modalGmailBtn');
       const selectedDisplay = document.getElementById('modalSelectedDisplay');
       const pills = document.querySelectorAll('.modal-service-pill');
 
@@ -2546,6 +2551,9 @@
         if (mailClientBtn) {
           mailClientBtn.href = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
         }
+        if (gmailBtn) {
+          gmailBtn.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + subject + '&body=' + body;
+        }
       }
 
       // Initial template setup
@@ -2575,6 +2583,22 @@
         btn.addEventListener('click', () => {
           const s = btn.getAttribute('data-service') || 'Guest Contribution';
           openModal(s);
+        });
+      });
+
+      // Fallback when OS/browser has no default mailto: handler configured
+      document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          setTimeout(() => {
+            if (!document.hasFocus()) return;
+            if (link.id === 'modalMailClientBtn') {
+              if (statusEl) {
+                statusEl.textContent = 'No default mail app detected — use "Open in Gmail Web" or "Copy Email Address" below.';
+              }
+            } else if (!modal?.classList.contains('active')) {
+              openModal(currentService);
+            }
+          }, 600);
         });
       });
 
